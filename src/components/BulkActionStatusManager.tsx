@@ -2,7 +2,6 @@ import useOnyx from '@hooks/useOnyx';
 
 import {clearBulkAction, wasBulkActionInitiatedLocally} from '@libs/actions/BulkAction';
 
-import CONST from '@src/CONST';
 import ONYXKEYS from '@src/ONYXKEYS';
 
 import {isModalActiveSelector} from '@selectors/Modal';
@@ -59,9 +58,6 @@ function BulkActionStatusManager() {
     const handleClose = () => {
         if (!bulkAction || bulkAction.shouldSendFromConcierge) {
             setOpenBulkActionID(undefined);
-            return;
-        }
-        if (bulkAction.state === CONST.BULK_ACTION.STATE.RUNNING) {
             return;
         }
         clearBulkAction(openBulkActionID, bulkAction);

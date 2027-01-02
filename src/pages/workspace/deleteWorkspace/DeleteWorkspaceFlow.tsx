@@ -229,7 +229,7 @@ function DeleteWorkspaceFlow({policyID, onDismiss, onDeleteComplete}: DeleteWork
 
             if (hasDeleteWorkspaceBlockedError) {
                 // Delete leaves the confirmation open in its loading state, so close it first or it comes back once the error is dismissed.
-                closeVisibleModal(() => showDeleteWorkspaceErrorModal(), false);
+                closeVisibleModal(() => showDeleteWorkspaceErrorModal());
             } else if (isOfflineOnConfirm) {
                 closeModal();
                 onDeleteComplete?.();
@@ -291,7 +291,7 @@ function DeleteWorkspaceFlow({policyID, onDismiss, onDeleteComplete}: DeleteWork
             }
 
             showGenericDeleteWorkspaceErrorModal(policyLatestErrorMessage);
-        }, false);
+        });
     }, [
         isOffline,
         isPendingDelete,

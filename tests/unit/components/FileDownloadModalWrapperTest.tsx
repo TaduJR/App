@@ -6,6 +6,8 @@ import type {FileDownloadModalWrapperProps} from '@components/Modal/Global/FileD
 import FileDownloadModalWrapper from '@components/Modal/Global/FileDownloadModalWrapper';
 import {ModalActions} from '@components/Modal/Global/ModalContext';
 
+import {createCustomEvent} from '@libs/CustomEventUtils';
+
 import CONST from '@src/CONST';
 
 import React from 'react';
@@ -51,7 +53,7 @@ describe('FileDownloadModalWrapper', () => {
 
         // When the user closes the modal
         act(() => {
-            getLatestModalProps()?.onClose?.();
+            getLatestModalProps()?.onClose?.(createCustomEvent());
         });
 
         // Then the modal starts hiding but is not removed until the hide animation ends, so callers awaiting the show
@@ -78,7 +80,7 @@ describe('FileDownloadModalWrapper', () => {
 
         // When the user closes the modal while the file is still generating
         act(() => {
-            getLatestModalProps()?.onClose?.();
+            getLatestModalProps()?.onClose?.(createCustomEvent());
         });
 
         // Then the show promise resolves right away as a cancel, but the modal stays on the stack while it hides
@@ -102,7 +104,7 @@ describe('FileDownloadModalWrapper', () => {
 
         // When the user closes the modal
         act(() => {
-            getLatestModalProps()?.onClose?.();
+            getLatestModalProps()?.onClose?.(createCustomEvent());
         });
 
         // Then the show promise is left for closeModal to settle once the modal has hidden
@@ -116,7 +118,7 @@ describe('FileDownloadModalWrapper', () => {
 
         // When the user closes the modal and it finishes hiding
         act(() => {
-            getLatestModalProps()?.onClose?.();
+            getLatestModalProps()?.onClose?.(createCustomEvent());
         });
         act(() => {
             getLatestModalProps()?.onModalHide?.();
@@ -131,7 +133,7 @@ describe('FileDownloadModalWrapper', () => {
         const closeModal = jest.fn();
         const {rerender} = render(getWrapperElement({closeModal}));
         act(() => {
-            getLatestModalProps()?.onClose?.();
+            getLatestModalProps()?.onClose?.(createCustomEvent());
         });
 
         // When the caller updates the modal in place with the ready state during the hide animation
@@ -173,7 +175,7 @@ describe('FileDownloadModalWrapper', () => {
         expect(screen.queryByText('common.cancel')).not.toBeOnTheScreen();
         expect(screen.queryByLabelText('common.close')).not.toBeOnTheScreen();
         act(() => {
-            getLatestModalProps()?.onClose?.();
+            getLatestModalProps()?.onClose?.(createCustomEvent());
         });
         act(() => {
             getLatestModalProps()?.onModalHide?.();

@@ -39,7 +39,7 @@ function useNativePopoverMenuFocusManagement(
             return;
         }
 
-        close(pendingClose.onModalClose, undefined, pendingClose.shouldCloseAllModals);
+        close(pendingClose.onModalClose, pendingClose.shouldCloseAllModals);
     }, [pendingClose]);
 
     useEffect(

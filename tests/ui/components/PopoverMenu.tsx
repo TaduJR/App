@@ -44,7 +44,7 @@ type MockFocusableMenuItemProps = {
 type RestoreFocusType = PopoverMenuProps['restoreFocusType'];
 
 const mockPopoverWithMeasuredContent = jest.fn<void, [MockMeasuredPopoverProps]>();
-const mockClose = jest.fn<void, [(() => void | Promise<void>) | undefined, boolean | undefined, boolean | undefined]>();
+const mockClose = jest.fn<void, [(() => void | Promise<void>) | undefined, boolean | undefined]>();
 const mockGetPlatform = jest.mocked(getPlatform);
 const sentryLabel = CONST.SENTRY_LABEL.TEST.LABEL;
 const mockUseAccessibilityAnnouncement = jest.mocked(useAccessibilityAnnouncement);
@@ -223,8 +223,8 @@ describe('PopoverMenu utils', () => {
 });
 
 jest.mock('@userActions/Modal', () => ({
-    close: (callback?: () => void | Promise<void>, isNavigating?: boolean, shouldCloseAllModals?: boolean) => {
-        mockClose(callback, isNavigating, shouldCloseAllModals);
+    close: (callback?: () => void | Promise<void>, shouldCloseAllModals?: boolean) => {
+        mockClose(callback, shouldCloseAllModals);
     },
 }));
 
@@ -914,7 +914,7 @@ describe('PopoverMenu integration — focus policy and close lifecycle', () => {
         // Given an item that keeps the menu open with a spinner (Delete while the bill is calculated), and one that closes the menu itself before opening a modal (Pay someone for a restricted copilot)
         const onKeepOpenSelected = jest.fn<void, [Promise<void> | undefined]>();
         const showNoAccessModal = jest.fn();
-        const onSelfClosingSelected = jest.fn<void, [Promise<void> | undefined]>(() => mockClose(showNoAccessModal, undefined, undefined));
+        const onSelfClosingSelected = jest.fn<void, [Promise<void> | undefined]>(() => mockClose(showNoAccessModal, undefined));
         renderLifecycleMenu([
             {text: 'Keep Open', sentryLabel, shouldCallAfterModalHide: false, shouldKeepModalOpen: true, onSelected: onKeepOpenSelected},
             {text: 'Self Closing', sentryLabel, shouldCallAfterModalHide: false, onSelected: onSelfClosingSelected},
@@ -933,7 +933,7 @@ describe('PopoverMenu integration — focus policy and close lifecycle', () => {
         // Then only its own close runs, so its modal still waits for the menu to hide
         expect(onSelfClosingSelected).toHaveBeenCalledWith();
         expect(mockClose).toHaveBeenCalledTimes(1);
-        expect(mockClose).toHaveBeenCalledWith(showNoAccessModal, undefined, undefined);
+        expect(mockClose).toHaveBeenCalledWith(showNoAccessModal, undefined);
     });
 
     it('commits DELETE focus policy before close and invokes marked action after hide', () => {
@@ -948,10 +948,9 @@ describe('PopoverMenu integration — focus policy and close lifecycle', () => {
             }
             order.push('delete-policy');
         });
-        mockClose.mockImplementation((callback, isNavigating, shouldCloseAllModals) => {
+        mockClose.mockImplementation((callback, shouldCloseAllModals) => {
             order.push('close');
             expect(callback).toEqual(expect.any(Function));
-            expect(isNavigating).toBeUndefined();
             expect(shouldCloseAllModals).toBe(true);
         });
 

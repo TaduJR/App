@@ -4,11 +4,13 @@ import useResponsiveLayout from '@hooks/useResponsiveLayout';
 import useThemeStyles from '@hooks/useThemeStyles';
 
 import DomUtils from '@libs/DomUtils';
+import navigationRef from '@libs/Navigation/navigationRef';
 
 import {hideEmojiPicker, isActive as isActiveEmojiPickerAction} from '@userActions/EmojiPickerAction';
 
 import CONST from '@src/CONST';
 
+import {useNavigation} from '@react-navigation/native';
 import React, {useEffect} from 'react';
 
 import {useComposerMeta, useComposerSendState, useComposerState} from './ComposerContext';
@@ -16,6 +18,7 @@ import {useComposerMeta, useComposerSendState, useComposerState} from './Compose
 function ComposerEmojiPicker() {
     const {reportID} = useComposerState();
     const styles = useThemeStyles();
+    const navigation = useNavigation();
 
     const {isInLandscapeMode} = useResponsiveLayout();
     const {composerRef} = useComposerMeta();
@@ -45,15 +48,15 @@ function ComposerEmojiPicker() {
     return (
         <EmojiPickerButton
             isDisabled={isBlockedFromConcierge}
-            onModalHide={(isNavigating) => {
-                if (isNavigating) {
-                    return;
-                }
+            onModalHide={() => {
                 const activeElementId = DomUtils.getActiveElement()?.id;
                 if (activeElementId === CONST.COMPOSER.NATIVE_ID || activeElementId === CONST.EMOJI_PICKER_BUTTON_NATIVE_ID) {
                     return;
                 }
-                composerRef.current?.focus(true);
+                // A navigation that closed the picker starts after this callback, so whether the user left is only known when the delayed focus lands.
+                // The side panel is not a screen and always counts as focused, so the route is compared too.
+                const routeKey = navigationRef.getCurrentRoute()?.key;
+                composerRef.current?.focus(true, undefined, false, () => navigation.isFocused() && navigationRef.getCurrentRoute()?.key === routeKey);
             }}
             onEmojiSelected={(...args) => composerRef.current?.replaceSelectionWithText(...args)}
             emojiPickerID={reportID}

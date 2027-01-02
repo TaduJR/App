@@ -177,7 +177,7 @@ function ArchiveWorkspaceFlow({policyID, onDismiss, onArchiveComplete, onConfirm
 
         closeVisibleModal(() => {
             showGenericArchiveErrorModal(policyLatestErrorMessage);
-        }, false);
+        });
     }, [isOffline, isPendingArchive, prevIsPendingArchive, policyLatestErrorMessage, closeModal, onArchiveComplete, onDismiss, showGenericArchiveErrorModal]);
 
     // Every modal this flow shows is owned by the global modal stack, so the flow itself renders nothing.

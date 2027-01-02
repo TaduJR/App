@@ -319,7 +319,7 @@ function ExportDownloadStatusModal({exportID, isVisible, onClose, failedBody}: E
     return (
         <Modal
             isVisible={isVisible}
-            onClose={isNonDismissible ? () => {} : onClose}
+            onClose={isNonDismissible ? (event) => event.preventDefault() : onClose}
             onBackdropPress={isNonDismissible ? () => {} : undefined}
             shouldTreatModalAsCovering
             type={isSmallScreenWidth ? CONST.MODAL.MODAL_TYPE.BOTTOM_DOCKED : CONST.MODAL.MODAL_TYPE.CONFIRM}

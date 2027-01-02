@@ -3,6 +3,7 @@ import type BaseModalProps from '@components/Modal/types';
 import type {AnchorType} from '@components/PopoverProvider/types';
 
 import type {AnimationProps} from '@libs/Animation/types';
+import type {CustomEvent} from '@libs/CustomEventUtils';
 import type {ForwardedFSClassProps} from '@libs/Fullstory/types';
 
 import type {ReactNode, RefObject} from 'react';
@@ -35,7 +36,7 @@ type PopoverProps = ForwardedFSClassProps &
         isVisible: boolean;
 
         /** On web this is also called when the side panel moves or the route changes */
-        onClose?: () => void;
+        onClose?: (event: CustomEvent) => void;
 
         anchorPosition?: PopoverAnchorPosition;
         anchorRef: RefObject<AnchorType>;

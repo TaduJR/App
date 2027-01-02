@@ -1,20 +1,22 @@
+import type {CustomEvent} from '@libs/CustomEventUtils';
+import {createCustomEvent} from '@libs/CustomEventUtils';
+
 import CONST from '@src/CONST';
 import ONYXKEYS from '@src/ONYXKEYS';
 import type ModalType from '@src/types/utils/ModalType';
 
 import Onyx from 'react-native-onyx';
 
-const closeModals: Array<(isNavigating?: boolean) => void> = [];
+const closeModals: Array<(event: CustomEvent) => void> = [];
 const coveringModalIDs = new Set<number>();
 
 let onModalClose: null | (() => void | Promise<void>);
-let isNavigate: undefined | boolean;
 let shouldCloseAll: boolean | undefined;
 
 /**
  * Allows other parts of the app to call modal close function
  */
-function setCloseModal(onClose: () => void) {
+function setCloseModal(onClose: (event: CustomEvent) => void) {
     if (!closeModals.includes(onClose)) {
         closeModals.push(onClose);
     }
@@ -28,23 +30,25 @@ function setCloseModal(onClose: () => void) {
 }
 
 function closeTop() {
-    if (closeModals.length === 0) {
-        return;
-    }
-
     const modalCloseCallback = closeModals.pop();
-
-    if (onModalClose) {
-        modalCloseCallback?.(isNavigate);
+    if (!modalCloseCallback) {
         return;
     }
-    modalCloseCallback?.();
+
+    const position = closeModals.length;
+    const event = createCustomEvent();
+    modalCloseCallback(event);
+
+    // A modal that refused to close is still open, so it keeps its place for the next request.
+    if (event.isDefaultPrevented() && !closeModals.includes(modalCloseCallback)) {
+        closeModals.splice(position, 0, modalCloseCallback);
+    }
 }
 
 /**
  * Close modal in other parts of the app
  */
-function close(onModalCloseCallback?: () => void | Promise<void>, isNavigating = true, shouldCloseAllModals = false) {
+function close(onModalCloseCallback?: () => void | Promise<void>, shouldCloseAllModals = false) {
     if (closeModals.length === 0) {
         onModalCloseCallback?.();
         return;
@@ -53,7 +57,6 @@ function close(onModalCloseCallback?: () => void | Promise<void>, isNavigating =
         onModalClose = onModalCloseCallback;
     }
     shouldCloseAll = shouldCloseAllModals;
-    isNavigate = isNavigating;
     closeTop();
 }
 
@@ -67,7 +70,6 @@ function onModalDidClose() {
     }
     onModalClose();
     onModalClose = null;
-    isNavigate = undefined;
 }
 
 /**

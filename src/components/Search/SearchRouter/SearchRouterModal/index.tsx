@@ -55,7 +55,7 @@ function SearchRouterModal() {
             // viewport whatever is behind it — the Side Panel included, which it renders above.
             popoverAnchorPosition={shouldUseNarrowLayout ? {right: 6, top: 6} : {left: 0, right: 0, top: getSearchRouterPopoverLayout(windowHeight).topOffset}}
             swipeDirection={shouldUseNarrowLayout ? CONST.SWIPE_DIRECTION.RIGHT : undefined}
-            onClose={closeSearchRouter}
+            onClose={() => closeSearchRouter()}
             onModalHide={handleModalHide}
             onModalShow={() => setShouldHideInputCaret(false)}
             shouldShowBackdrop={!shouldUseNarrowLayout}

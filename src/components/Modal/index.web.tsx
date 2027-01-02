@@ -3,6 +3,7 @@ import useStyleUtils from '@hooks/useStyleUtils';
 import useTheme from '@hooks/useTheme';
 
 import type {AnimationProps} from '@libs/Animation/types';
+import {createCustomEvent} from '@libs/CustomEventUtils';
 import StatusBar from '@libs/StatusBar';
 
 import CONST from '@src/CONST';
@@ -67,7 +68,7 @@ function Modal({onModalHide = () => {}, type, onModalShow = () => {}, children, 
     };
 
     // Back closes the modal (and forward navigation doesn't strand a phantom entry).
-    useSyncModalWithHistory({isVisible: rest.isVisible, shouldHandleNavigationBack, onClose: rest.onClose});
+    useSyncModalWithHistory({isVisible: rest.isVisible, shouldHandleNavigationBack, onClose: () => rest.onClose?.(createCustomEvent())});
 
     const onModalWillShow = () => {
         const statusBarColor = StatusBar.getBackgroundColor() ?? theme.appBG;

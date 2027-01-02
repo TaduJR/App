@@ -573,7 +573,7 @@ function BasePopoverMenu({
                 if (shouldSuppressFocusRestore) {
                     requestCloseAfterFocusPolicyCommit(onModalClose, selectedItem.shouldCloseAllModals);
                 } else {
-                    close(onModalClose, undefined, selectedItem.shouldCloseAllModals);
+                    close(onModalClose, selectedItem.shouldCloseAllModals);
                 }
             };
             if (selectedItem.shouldPassMenuHidden) {

@@ -71,9 +71,6 @@ function ExportDownloadStatusManager() {
     }
 
     const handleClose = () => {
-        if (exportDownload.state === CONST.EXPORT_DOWNLOAD.STATE.PREPARING && !exportDownload.shouldSendFromConcierge) {
-            return;
-        }
         if (exportDownload.shouldSendFromConcierge) {
             setOpenExportID(undefined);
             return;

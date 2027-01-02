@@ -159,7 +159,7 @@ function EmojiPicker({ref}: EmojiPickerProps) {
     /**
      * Hide the emoji picker menu.
      */
-    const hideEmojiPicker = (isNavigating?: boolean) => {
+    const hideEmojiPicker = () => {
         const activeElementId = DomUtils.getActiveElement()?.id;
         if (activeElementId !== CONST.COMPOSER.NATIVE_ID) {
             blurActiveElement();
@@ -167,7 +167,7 @@ function EmojiPicker({ref}: EmojiPickerProps) {
         const currOnModalHide = onModalHide.current;
         onModalHide.current = () => {
             if (currOnModalHide) {
-                currOnModalHide(!!isNavigating);
+                currOnModalHide();
             }
 
             resetEmojiPopoverAnchor();
@@ -206,7 +206,7 @@ function EmojiPicker({ref}: EmojiPickerProps) {
             return;
         }
 
-        hideEmojiPicker(false);
+        hideEmojiPicker();
         if (typeof onEmojiSelected.current === 'function') {
             onEmojiSelected.current(emoji, emojiObject, preferredSkinTone);
         }

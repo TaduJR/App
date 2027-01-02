@@ -4,6 +4,7 @@ import type {ConfirmModalProps} from '@components/ConfirmModal';
 import OnyxListItemProvider from '@components/OnyxListItemProvider';
 
 import {deleteAppReport, deleteReportComment} from '@libs/actions/Report';
+import {createCustomEvent} from '@libs/CustomEventUtils';
 
 import PopoverReportActionContextMenu from '@pages/inbox/report/ContextMenu/PopoverReportActionContextMenu';
 import type {ReportActionContextMenu} from '@pages/inbox/report/ContextMenu/ReportActionContextMenu';
@@ -169,7 +170,7 @@ describe('PopoverReportActionContextMenu delete confirmation', () => {
         await waitForBatchedUpdatesWithAct();
 
         // When the user cancels and the modal finishes hiding
-        act(() => getLatestConfirmModalProps().onCancel?.());
+        act(() => getLatestConfirmModalProps().onCancel?.(createCustomEvent()));
         await waitForBatchedUpdatesWithAct();
         act(() => getLatestConfirmModalProps().onModalHide?.());
         await waitForBatchedUpdatesWithAct();

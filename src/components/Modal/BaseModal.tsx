@@ -25,6 +25,7 @@ import useThemeStyles from '@hooks/useThemeStyles';
 import useWindowDimensions from '@hooks/useWindowDimensions';
 
 import ComposerFocusManager from '@libs/ComposerFocusManager';
+import {createCustomEvent} from '@libs/CustomEventUtils';
 import {canUseTouchScreen as canUseTouchScreenCheck} from '@libs/DeviceCapabilities';
 import getHadTabNavigation from '@libs/hadTabNavigation';
 import isHTMLElement from '@libs/isHTMLElement';
@@ -237,7 +238,7 @@ function BaseModal({
         if (onBackdropPress) {
             onBackdropPress();
         } else {
-            onClose?.();
+            onClose?.(createCustomEvent());
         }
     };
 
@@ -406,7 +407,7 @@ function BaseModal({
                             onModalWillHide?.();
                         }}
                         onDismiss={handleDismissModal}
-                        onSwipeComplete={onClose}
+                        onSwipeComplete={() => onClose?.(createCustomEvent())}
                         swipeDirection={swipeDirection}
                         shouldPreventScrollOnFocus={shouldPreventScrollOnFocus}
                         shouldDeactivateFocusTrapOnOutsideInteraction={shouldDeactivateFocusTrapOnOutsideInteraction}

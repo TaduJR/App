@@ -115,16 +115,12 @@ function SearchRouterContextProvider({children}: ChildrenProps) {
             op: 'ui.modal.wait',
             parentSpan: getSpan(CONST.TELEMETRY.SPAN_OPEN_SEARCH_ROUTER),
         });
-        close(
-            () => {
-                endSpan(CONST.TELEMETRY.SPAN_SEARCH_ROUTER_MODAL_CLOSE_WAIT);
-                startListRenderSpan();
-                openSearch(setIsSearchRouterDisplayed);
-                searchRouterDisplayedRef.current = true;
-            },
-            false,
-            true,
-        );
+        close(() => {
+            endSpan(CONST.TELEMETRY.SPAN_SEARCH_ROUTER_MODAL_CLOSE_WAIT);
+            startListRenderSpan();
+            openSearch(setIsSearchRouterDisplayed);
+            searchRouterDisplayedRef.current = true;
+        }, true);
     };
 
     const closeSearchRouter = (afterTransition?: () => void) => {

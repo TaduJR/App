@@ -136,7 +136,7 @@ describe('EmojiPicker anchors', () => {
         act(() => ref.current?.resetEmojiPopoverAnchor());
         rerender(<EmojiPicker ref={ref} />);
         expect(getRenderedPopover().anchorRef).toBe(emptyAnchor);
-        act(() => ref.current?.hideEmojiPicker(true));
+        act(() => ref.current?.hideEmojiPicker());
         await act(async () => {
             getRenderedPopover().onModalHide?.();
         });
@@ -228,7 +228,7 @@ describe('EmojiPicker anchors', () => {
 
         // Then only one selection reaches the owner and focus returns after the hide callback
         expect(selected).toHaveBeenCalledTimes(1);
-        expect(hidden).toHaveBeenCalledWith(false);
+        expect(hidden).toHaveBeenCalledTimes(1);
         expect(refocusComposerAfterPreventFirstResponder).toHaveBeenCalledWith(composer);
         expect(
             composer === 'main' ? ReportActionComposeFocusManager.preventComposerFocusOnFirstResponderOnce : ReportActionComposeFocusManager.preventEditComposerFocusOnFirstResponderOnce,

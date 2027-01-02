@@ -16,7 +16,6 @@ import CONST from '@src/CONST';
 
 import type {ValueOf} from 'type-fest';
 
-import noop from 'lodash/noop';
 import React, {useEffect, useRef} from 'react';
 import {View} from 'react-native';
 
@@ -114,7 +113,7 @@ function FileDownloadModal({
 
     return (
         <Modal
-            onClose={isDismissible ? onClose : noop}
+            onClose={isDismissible ? onClose : (event) => event.preventDefault()}
             onModalHide={onModalHide}
             isVisible={isVisible}
             shouldTreatModalAsCovering={shouldTreatModalAsCovering}

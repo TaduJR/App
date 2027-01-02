@@ -1,4 +1,5 @@
 import type {AnimationProps} from '@libs/Animation/types';
+import type {CustomEvent} from '@libs/CustomEventUtils';
 import type {ForwardedFSClassProps} from '@libs/Fullstory/types';
 
 import type CONST from '@src/CONST';
@@ -32,8 +33,8 @@ type BaseModalProps = ForwardedFSClassProps &
          */
         shouldTreatModalAsCovering?: boolean;
 
-        /** Callback method fired when the user requests to close the modal */
-        onClose?: () => void;
+        /** Called when something asks the modal to close. A modal that has to stay open calls `event.preventDefault()`. */
+        onClose?: (event: CustomEvent) => void;
 
         /** Function to call when the user presses on the modal backdrop */
         onBackdropPress?: () => void;

@@ -412,7 +412,7 @@ function ReportActionItem({
                 hideDeleteModal();
             }
             if (isActive(action.reportActionID)) {
-                hideEmojiPicker(true);
+                hideEmojiPicker();
             }
             if (isActiveReactionListReportAction(action.reportActionID)) {
                 hideReactionList();
@@ -427,7 +427,7 @@ function ReportActionItem({
             return;
         }
 
-        hideEmojiPicker(true);
+        hideEmojiPicker();
     }, [isDeletedParentAction, action.reportActionID]);
 
     const toggleContextMenuFromActiveReportAction = () => {

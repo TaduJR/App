@@ -88,7 +88,7 @@ function BusinessTypePicker({errorText = '', value = '', wrapperStyle, onInputCh
             <BusinessTypeSelectorModal
                 isVisible={isPickerVisible}
                 currentBusinessType={value}
-                onClose={hidePickerModal}
+                onClose={() => hidePickerModal()}
                 onBusinessTypeSelected={updateBusinessTypeInput}
                 label={label}
             />

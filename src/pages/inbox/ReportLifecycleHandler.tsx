@@ -46,7 +46,7 @@ function ReportLifecycleHandler({reportID}: ReportLifecycleHandlerProps) {
         if (!prevIsFocused || isFocused) {
             return;
         }
-        hideEmojiPicker(true);
+        hideEmojiPicker();
     }, [prevIsFocused, isFocused]);
 
     // Telemetry cleanup

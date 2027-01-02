@@ -2,6 +2,9 @@ import usePrevious from '@hooks/usePrevious';
 import useResponsiveLayout from '@hooks/useResponsiveLayout';
 import useThemeStyles from '@hooks/useThemeStyles';
 
+import type {CustomEvent} from '@libs/CustomEventUtils';
+import {createCustomEvent} from '@libs/CustomEventUtils';
+
 import type {ButtonVariant} from '@styles/utils/types';
 
 import CONST from '@src/CONST';
@@ -23,7 +26,7 @@ type ConfirmModalProps = {
     onConfirm: () => void | Promise<void>;
 
     /** A callback to call when the form has been closed */
-    onCancel?: () => void;
+    onCancel?: (event: CustomEvent) => void;
 
     onBackdropPress?: () => void;
 
@@ -193,7 +196,7 @@ function ConfirmModal({
                 /* Disable onConfirm function if the modal is being dismissed, otherwise the confirmation
             function can be triggered multiple times if the user clicks on the button multiple times. */
                 onConfirm={() => (isVisible ? onConfirm() : undefined)}
-                onCancel={onCancel}
+                onCancel={() => onCancel(createCustomEvent())}
                 confirmText={confirmText}
                 cancelText={cancelText}
                 prompt={prompt}

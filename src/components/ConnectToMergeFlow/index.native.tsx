@@ -95,7 +95,12 @@ function ConnectToMergeFlow({setupLink, title, onDone}: ConnectToMergeFlowProps)
     const isReady = cookiesCleared && !!authenticatedUrl;
     return (
         <Modal
-            onClose={handleBackPress}
+            onClose={(event) => {
+                if (isPopupVisible) {
+                    event.preventDefault();
+                }
+                handleBackPress();
+            }}
             isVisible={isWebViewOpen}
             type={CONST.MODAL.MODAL_TYPE.CENTERED_UNSWIPEABLE}
         >

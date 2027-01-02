@@ -5,6 +5,8 @@ import PopoverWithoutOverlay from '@components/PopoverWithoutOverlay';
 import useResponsiveLayout from '@hooks/useResponsiveLayout';
 import useSidePanelState from '@hooks/useSidePanelState';
 
+import type {CustomEvent} from '@libs/CustomEventUtils';
+import {createCustomEvent} from '@libs/CustomEventUtils';
 import subscribeToRootNavigation from '@libs/Navigation/helpers/subscribeToRootNavigation';
 import Navigation from '@libs/Navigation/Navigation';
 import navigationRef from '@libs/Navigation/navigationRef';
@@ -53,7 +55,7 @@ function Popover(props: PopoverProps) {
         if (isSidePanelTransitionEnded || isSmallScreenWidth || !isVisible) {
             return;
         }
-        onClose?.();
+        onClose?.(createCustomEvent());
     }, [onClose, isSidePanelTransitionEnded, isSmallScreenWidth, isVisible]);
 
     // Not adding this inside the PopoverProvider
@@ -92,7 +94,7 @@ function Popover(props: PopoverProps) {
                 }
                 const currentRoute = navigationRef.getCurrentRoute();
                 if (currentRoute?.key !== baselineKey || JSON.stringify(currentRoute?.params) !== baselineParamsStr) {
-                    onClose?.();
+                    onClose?.(createCustomEvent());
                 }
             });
         });
@@ -103,12 +105,12 @@ function Popover(props: PopoverProps) {
         };
     }, [onClose, isVisible, shouldCloseWhenBrowserNavigationChanged, props.shouldHandleNavigationBack]);
 
-    const onCloseWithPopoverContext = () => {
+    const onCloseWithPopoverContext = (event: CustomEvent) => {
         if (popover && 'current' in anchorRef) {
             close(anchorRef);
         }
         TooltipRefManager.hideTooltip();
-        onClose?.();
+        onClose?.(event);
     };
 
     if (withoutOverlay && !shouldUseNarrowLayout) {

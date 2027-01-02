@@ -9,6 +9,8 @@ import useLocalize from '@hooks/useLocalize';
 import useNetwork from '@hooks/useNetwork';
 import useThemeStyles from '@hooks/useThemeStyles';
 
+import type {CustomEvent} from '@libs/CustomEventUtils';
+import {createCustomEvent} from '@libs/CustomEventUtils';
 import Log from '@libs/Log';
 
 import CONST from '@src/CONST';
@@ -90,8 +92,9 @@ function ConfirmModalWrapper({closeModal, onModalHide, resolveModal, onBackdropP
         }
     };
 
-    const handleCancel = () => {
+    const handleCancel = (event: CustomEvent) => {
         if (isSubmittingRef.current) {
+            event.preventDefault();
             return;
         }
         setCloseAction(ModalActions.CLOSE);
@@ -103,7 +106,7 @@ function ConfirmModalWrapper({closeModal, onModalHide, resolveModal, onBackdropP
         onBackdropPress && shouldHideOnBackdropPress
             ? () => {
                   onBackdropPress();
-                  handleCancel();
+                  handleCancel(createCustomEvent());
               }
             : onBackdropPress;
 

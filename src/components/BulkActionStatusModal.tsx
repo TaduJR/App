@@ -330,7 +330,7 @@ function BulkActionStatusModal({bulkActionID, onClose}: BulkActionStatusModalPro
     return (
         <Modal
             isVisible
-            onClose={isRunning ? () => {} : onClose}
+            onClose={isRunning ? (event) => event.preventDefault() : onClose}
             onBackdropPress={isRunning ? () => {} : undefined}
             // A click outside or Escape doesn't close a running job's modal, so neither should let Tab reach the page behind it.
             shouldDeactivateFocusTrapOnOutsideInteraction={!isRunning}

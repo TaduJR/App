@@ -23,7 +23,7 @@ type EmojiPopoverAnchor = RefObject<ComponentRef<typeof View> | WebElement<HTMLD
 
 type EmojiPickerOnWillShow = (callback?: CloseContextMenuCallback) => void;
 
-type EmojiPickerOnModalHide = (isNavigating?: boolean) => void;
+type EmojiPickerOnModalHide = () => void;
 
 type ShowEmojiPickerOptions = {
     onModalHide: EmojiPickerOnModalHide;
@@ -41,7 +41,7 @@ type EmojiPickerRef = {
     showEmojiPicker: (options: ShowEmojiPickerOptions) => void;
     isActive: (id: string) => boolean;
     clearActive: () => void;
-    hideEmojiPicker: (isNavigating?: boolean) => void;
+    hideEmojiPicker: () => void;
     isEmojiPickerVisible: boolean;
     resetEmojiPopoverAnchor: () => void;
 };
@@ -71,12 +71,12 @@ function showEmojiPicker(options: ShowEmojiPickerOptions) {
 /**
  * Hide the Emoji Picker modal.
  */
-function hideEmojiPicker(isNavigating?: boolean) {
+function hideEmojiPicker() {
     if (!emojiPickerRef.current) {
         return;
     }
 
-    emojiPickerRef.current.hideEmojiPicker(isNavigating);
+    emojiPickerRef.current.hideEmojiPicker();
 }
 
 /**

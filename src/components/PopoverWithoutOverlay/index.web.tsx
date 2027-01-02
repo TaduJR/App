@@ -10,6 +10,7 @@ import useThemeStyles from '@hooks/useThemeStyles';
 import useWindowDimensions from '@hooks/useWindowDimensions';
 
 import {onModalDidClose, setCloseModal, willAlertModalBecomeVisible} from '@libs/actions/Modal';
+import {createCustomEvent} from '@libs/CustomEventUtils';
 
 import CONST from '@src/CONST';
 import viewRef from '@src/types/utils/viewRef';
@@ -64,7 +65,7 @@ function PopoverWithoutOverlay({
 
             onOpen?.({
                 ref: withoutOverlayRef,
-                close: onClose ?? NOOP,
+                close: () => onClose?.(createCustomEvent()),
                 anchorRef,
             });
             removeOnClose = setCloseModal(onClose ?? NOOP);
