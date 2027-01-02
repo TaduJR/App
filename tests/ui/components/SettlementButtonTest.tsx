@@ -29,6 +29,8 @@ import type {ValueOf} from 'type-fest';
 import React from 'react';
 import Onyx from 'react-native-onyx';
 
+import type * as MockReanimatedModalModule from '../../utils/mockReanimatedModal';
+
 import {getOnyxData, translateLocal} from '../../utils/TestHelper';
 import waitForBatchedUpdatesWithAct from '../../utils/waitForBatchedUpdatesWithAct';
 
@@ -97,39 +99,8 @@ jest.mock('@libs/actions/ReimbursementAccount', () => ({
 // Dropdown items defer onSelected until the popover finishes hiding, and the payment methods load once it has shown,
 // so the modal has to report both.
 jest.mock('@components/Modal/ReanimatedModal', () => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment
-    const {useEffect, useRef}: {useEffect: typeof React.useEffect; useRef: typeof React.useRef} = require('react');
-
-    return function MockReanimatedModal({
-        isVisible,
-        onModalShow,
-        onModalHide,
-        children,
-    }: {
-        isVisible: boolean;
-        onModalShow?: () => void;
-        onModalHide?: () => void;
-        children: React.ReactElement;
-    }) {
-        // The popover mounts already visible, so it starts as hidden for the first render to count as it showing
-        const wasVisible = useRef<boolean>(false);
-
-        useEffect(() => {
-            if (!wasVisible.current && isVisible) {
-                onModalShow?.();
-            }
-            if (wasVisible.current && !isVisible) {
-                onModalHide?.();
-            }
-            wasVisible.current = isVisible;
-        }, [isVisible, onModalShow, onModalHide]);
-
-        if (!isVisible) {
-            return null;
-        }
-
-        return children;
-    };
+    const {default: MockReanimatedModal} = jest.requireActual<typeof MockReanimatedModalModule>('../../utils/mockReanimatedModal');
+    return MockReanimatedModal;
 });
 
 const mockShowConfirmModal = jest.fn();

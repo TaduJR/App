@@ -26,6 +26,8 @@ import React from 'react';
 import {TextInput as RNTextInput} from 'react-native';
 import Onyx from 'react-native-onyx';
 
+import type * as MockReanimatedModalModule from '../utils/mockReanimatedModal';
+
 import * as TestHelper from '../utils/TestHelper';
 import waitForBatchedUpdatesWithAct from '../utils/waitForBatchedUpdatesWithAct';
 
@@ -41,19 +43,9 @@ jest.mock('@components/ProductTrainingContext', () => ({
     }),
 }));
 
-// ReanimatedModal animates its content in, which doesn't work in tests because
-// animations are disabled. This mock renders visible modal content synchronously instead.
+// The mock ends the modal's animations, which never end by themselves in tests.
 jest.mock('@components/Modal/ReanimatedModal', () => {
-    // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment -- require() returns an untyped module; the typeof React annotation on the destructure enforces the expected shape
-    const {createElement, Fragment}: typeof React = require('react');
-
-    function MockReanimatedModal({isVisible, children}: {isVisible: boolean; children: React.ReactNode}) {
-        if (!isVisible) {
-            return null;
-        }
-
-        return createElement(Fragment, null, children);
-    }
+    const {default: MockReanimatedModal} = jest.requireActual<typeof MockReanimatedModalModule>('../utils/mockReanimatedModal');
     return MockReanimatedModal;
 });
 
