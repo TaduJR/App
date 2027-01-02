@@ -53,8 +53,7 @@ function ComposerEmojiPicker() {
                 if (activeElementId === CONST.COMPOSER.NATIVE_ID || activeElementId === CONST.EMOJI_PICKER_BUTTON_NATIVE_ID) {
                     return;
                 }
-                // A navigation that closed the picker starts after this callback, so whether the user left is only known when the delayed focus lands.
-                // The side panel is not a screen and always counts as focused, so the route is compared too.
+                // The side panel always counts as focused, so the route is compared too.
                 const routeKey = navigationRef.getCurrentRoute()?.key;
                 composerRef.current?.focus(true, undefined, false, () => navigation.isFocused() && navigationRef.getCurrentRoute()?.key === routeKey);
             }}
